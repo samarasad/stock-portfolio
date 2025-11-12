@@ -2,12 +2,6 @@
 
 A full-stack web application for managing and tracking your stock market investments. This application allows users to  manage their stock portfolios, track real-time stock prices, and analyze their investment performance.
 
-## Features
-
-- Real-time stock price tracking using WebSocket connections
-- User authentication and profile management
-- Automated price updates via background services
-- Real-time portfolio value calculations
 
 ![Dashboard Screenshot](/screenshots/Screenshot%202025-11-11%20230924.png)
 
