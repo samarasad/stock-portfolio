@@ -1,6 +1,13 @@
 # Stock Market Portfolio
 
-A modern, real-time Indian stock market dashboard built with React, featuring dark mode, interactive charts, and comprehensive market data visualization.
+A full-stack web application for managing and tracking your stock market investments. This application allows users to  manage their stock portfolios, track real-time stock prices, and analyze their investment performance.
+
+## Features
+
+- Real-time stock price tracking using WebSocket connections
+- User authentication and profile management
+- Automated price updates via background services
+- Real-time portfolio value calculations
 
 ![Dashboard Screenshot](/screenshots/Screenshot%202025-11-11%20230924.png)
 
@@ -15,20 +22,21 @@ A modern, real-time Indian stock market dashboard built with React, featuring da
 - **📱 Responsive Design** - Works perfectly on all devices
 - **🎨 Modern UI** - Built with TailwindCSS and Lucide icons
 
-### Frontend
+## Architecture
 
-- Loads default data on initialization
-- Displays the initial data in a table
-- Creates a WebSocket instance
-- Waits for the backend to establish the connection
-- Updates UI in real time when new data arrives
+### Backend Architecture
 
-### Backend
+- **Node.js & Express**: RESTful API server
+- **WebSocket Server**: Real-time price updates and portfolio changes
+- **Background Services**: 
+  - Automated stock price updates
+  - Market data synchronization
+  - Portfolio value calculations
 
-- Starts as a separate service
-- Initiates and accepts a WebSocket connection
-- Fetches data from external APIs
-- Sends live real-time updates to the frontend via WebSocket
+### Frontend Architecture
+- **React.js**: Single page application
+- **WebSocket Client**: Real-time data updates
+- **Axios**: HTTP client for API communication
 
 ---
 
@@ -56,28 +64,37 @@ A modern, real-time Indian stock market dashboard built with React, featuring da
 - Node.js (v14 or higher)
 - npm or yarn
 
-### Installation
+## Project Setup
 
-1. **Install dependencies:**
+### Install Dependencies
 
+To install all required dependencies, run:
+```bash
+# Install backend dependencies
+cd backend
+npm install
+
+# Install frontend dependencies
+cd frontend
+npm install
+```
+
+### Setting Up the Development Environment
+
+1. **Backend Setup**
    ```bash
+   cd backend
    npm install
+   # Create a .env file with necessary configurations
+   npm run dev
    ```
 
-2. **Start the development server:**
-
+2. **Frontend Setup**
    ```bash
+   cd frontend
+   npm install
    npm start
    ```
-
-3. **Open your browser:**
-   Navigate to `http://localhost:3000`
-
-### Build for Production
-
-```bash
-npm run build
-```
 
 ## 🎨 Features Overview
 
