@@ -1,0 +1,35 @@
+@startuml flowchart
+' skinparam handwritten true
+|Frontend|
+start
+:Start frontend;
+:Load default data;
+:Display data in table;
+:Create WebSocket instance;
+-> Backend;
+
+|Backend|
+:Start backend;
+:Backend initiates WebSocket connection;
+if (WS connection active?) then (yes)
+    -> Frontend;
+else (no)
+    :Retry or wait;
+    -> Backend;
+endif
+
+|Frontend|
+:WebSocket connected (ready for live data);
+
+-> Backend;
+
+|Backend|
+:Fetch data from APIs;
+:Send real-time data via WebSocket;
+
+|Frontend|
+:Receive live data;
+:Update table in real time;
+
+stop
+@enduml
